@@ -20,7 +20,7 @@ The way we have set up S/HIC (Schrider and Kern 2016) and diploS/HIC (Kern and S
 
 The `discoal` command lines used for each simulation are given in the first line of the `*.msOut.gz` files. Let's look quickly at `hard_5.msOut.gz`
 ```
-$ zcat /scratch/ak917/exampleApplication/hard_5.msOut.gz | head -n 1
+$ zcat exampleApplication/hard_5.msOut.gz | head -n 1
 discoal 162 2000 55000 -Pt 1750.204699 17502.046985 -Pre 19252.251684 57756.755051 \
 -en 0.000038 0 1.001158 -en 0.000077 0 1.004693 -en 0.000117 0 1.017850 -en 0.000157 0 1.019335 \ 
 -en 0.000198 0 1.022229 -en 0.000240 0 1.025899 -en 0.000282 0 1.030126 -en 0.000326 0 1.030824 \ 
@@ -61,7 +61,7 @@ this will launch all the jobs to the background. Go get lunch-- this will take a
 ### Make a balanced training set 
 Once this is complete we will create a balanced training set (i.e. the same number of examples per class) using the `makeTrainingSets` mode within `diploSHIC.py`.
 ```
-$ mkdir rawFVFiles && mv /scratch/ak917/exampleApplication/*.fvec rawFVFiles/
+$ mkdir rawFVFiles && mv exampleApplication/*.fvec rawFVFiles/
 $ mkdir trainingSets
 $ diploSHIC makeTrainingSets rawFVFiles/neut.msOut.gz.diploid.fvec rawFVFiles/soft \
 rawFVFiles/hard 5 0,1,2,3,4,6,7,8,9,10 trainingSets/
@@ -94,9 +94,13 @@ our trained CNN. `diploSHIC` will compute feature vectors from VCF files. We wil
 directory.
 ```
 $ diploSHIC fvecVcf diploid \
-exampleApplication/ag1000g.phase1.ar3.pass.biallelic.3R.vcf.28000000-29000000.gz 3R 53200684 \ exampleApplication/ag1000g.phase1.ar3.pass.biallelic.3R.vcf.28000000-29000000.gz.diploid.fvec \
---targetPop BFS --sampleToPopFileName exampleApplication/samples_pops.txt --winSize 55000 \ 
---maskFileName exampleApplication/Anopheles-gambiae-PEST_CHROMOSOMES_AgamP3.accessible.fa.gz
+    exampleApplication/ag1000g.phase1.ar3.pass.biallelic.3R.vcf.28000000-29000000.gz \
+    3R 53200684 \
+    exampleApplication/ag1000g.phase1.ar3.pass.biallelic.3R.vcf.28000000-29000000.gz.diploid.fvec \
+    --targetPop BFS \
+    --sampleToPopFileName exampleApplication/samples_pops.txt \
+    --winSize 55000 \
+    --maskFileName exampleApplication/Anopheles-gambiae-PEST_CHROMOSOMES_AgamP3.accessible.fa.gz
 ```
 this will take a while to run, go hit the pool. Once complete `exampleApplication/ag1000g.phase1.ar3.pass.biallelic.3R.vcf.28000000-29000000.gz.diploid.fvec`
 has data that is ready to do prediction on
